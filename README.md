@@ -1,97 +1,74 @@
-# Website
+# RoboCup Soccer Simulation 2D website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+This is the source of [rcsoccersim.github.io](https://rcsoccersim.github.io/), built with [Docusaurus](https://docusaurus.io/).
 
-### Installation
+## Running it locally
 
-```
-$ yarn
-```
-
-### Local Development
+You need Node.js 18 or newer. Install the dependencies once:
 
 ```
-$ yarn start
+npm ci
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
+Then start the development server:
 
 ```
-$ yarn build
+npm start
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+It opens the site in your browser and reloads it as you edit, so most changes show up right away.
 
-### Deployment
-
-Using SSH:
+To check that the site builds the way it will in production, run:
 
 ```
-$ USE_SSH=true yarn deploy
+npm run build
 ```
 
-Not using SSH:
+The result goes into the `build` folder, and `npm run serve` lets you browse it. The build fails if any internal link is broken, so it's worth running before you open a pull request.
 
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
+## Publishing
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+You don't need to deploy anything by hand. Every push to `master` is built and published to GitHub Pages by GitHub Actions, and every pull request gets a test build, so you'll see in the pull request whether your change builds.
 
-# How to change website content
- 
-### How to add news
-To add a news, you need to create a new markdown file in the `blog/year/` directory.
+## Adding news
 
-<!-- truncate -->
+News posts live in `blog/`, in one folder per year. To write a post for 2026, for example, create a Markdown file in `blog/2026/`.
 
-For example, to add a news for the year 2024, create a new markdown file in the `blog/2024/` directory.
-
-To add tags to your news, add the `tags` field in the front matter of the markdown file, and if the tags do not exist, create a new tag in the `blog/tags.yml` file.
-
-To add authors to your news, add the `authors` field in the front matter of the markdown file, and if the authors do not exist, create a new author in the `blog/authors.yml` file. You can have multiple authors for a news. Also, an author can have multiple author roles. For example, if you are member of the organization committee and also a team leader, you can have two author roles. To add author roles, you need to create a new author in the `blog/authors.yml` file.
-
-The news markdown file should contain the following front matter:
+Start the file with a front matter block like this one:
 
 ```markdown
 ---
 title: How to add news?
-tags: [robocup,soccersimulation]
+date: 2026-07-02
+tags: [robocup, soccersimulation]
 authors: [nader-zare-ec]
 ---
-Abstract of the news goes here.
+A short summary of the news.
 
 <!-- truncate -->
 
-Content of the news goes here.
+The rest of the post.
 ```
 
-To add the news into the homepage, you need to do the following:
+A few things to keep in mind:
 
-- set the `addToHomepage` field to `true` in the front matter of the markdown file.
-- set the `homePageImage` field to the image file name in the `static/img/blog/` directory.
-- set the `homePageTitle` field to the short title of the news.
-- set the `description` field to the description of the news.
+- **Date**: always set `date`. Posts are sorted by it; without it the order is unpredictable.
+- **Summary**: the text above `<!-- truncate -->` is what appears in the news list, so keep it short.
+- **Tags**: every tag must be listed in `blog/tags.yml`. Add any new tag there first.
+- **Authors**: every author must be listed in `blog/authors.yml`, and a post can have several. If you hold more than one role (say, organizing committee member and team leader), add a separate entry for each role, as the existing entries do.
 
-For example, to add a news for the year 2024, create a new markdown file in the `blog/2024/` directory.
+### Showing a post on the homepage
 
-To add the news into the homepage, add the following front matter to the markdown file:
+To feature a post on the homepage, add these fields to its front matter:
 
 ```markdown
----
-title: How to add news?
-tags: [robocup,soccersimulation]
-authors: [nader-zare-ec]
 addToHomepage: true
 homePageImage: howtoaddnews.png
 homePageTitle: How to add news?
 description: Learn how to add news to the RoboCup Soccer Simulation 2D League website.
----
-Abstract of the news goes here.
-
-<!-- truncate -->
-
-Content of the news goes here.
 ```
+
+- `addToHomepage` and `homePageImage` are required. Put the image in `static/img/blog/` and give only its file name (a full `https://` URL also works).
+- `homePageTitle` and `description` are optional. Without them, the homepage uses a shortened post title and the summary above `<!-- truncate -->`.
+
+If the image file isn't found, the post is quietly left off the homepage. The only sign is an "Image not found" line in the build output, so check that the post appears with `npm start`.
