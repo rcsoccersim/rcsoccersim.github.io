@@ -85,6 +85,4 @@ The build fails if any internal link is broken, so run it after moving or renami
 
 ## Authors
 
-- Hidehisa Akiyama
-- Nader Zare
-- The [contributors](https://github.com/rcsoccersim/rcsoccersim.github.io/graphs/contributors) of the RoboCup Soccer Simulation 2D community
+The [contributors](https://github.com/rcsoccersim/rcsoccersim.github.io/graphs/contributors) of the RoboCup Soccer Simulation 2D community
