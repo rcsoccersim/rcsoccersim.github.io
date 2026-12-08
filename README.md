@@ -83,6 +83,12 @@ The build fails if any internal link is broken, so run it after moving or renami
 
 ---
 
+## Licence
+
+The code (configuration, components, styles, plugins and workflows) is under the [MIT licence](LICENSES/MIT.txt). The content (pages, news, competition results and papers), images, PDFs and other media are under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). A few third-party images, listed in `REUSE.toml`, stay with their owners. [`LICENSE`](LICENSE) has the details, and the repository follows the [REUSE](https://reuse.software) specification.
+
+---
+
 ## Authors
 
 The [contributors](https://github.com/rcsoccersim/rcsoccersim.github.io/graphs/contributors) of the RoboCup Soccer Simulation 2D community

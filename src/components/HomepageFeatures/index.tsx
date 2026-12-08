@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import styles from './styles.module.css';
 import News from './myblogs';
 import React from 'react';
