@@ -1,0 +1,37 @@
+# Which license covers which file (https://reuse.software). Later annotations override earlier ones.
+# Code files carry their own SPDX-License-Identifier header; this file adds their copyright.
+version = 1
+
+# Code, configuration and build files
+[[annotations]]
+path = [
+  "*.ts", "*.js", "src/**/*.tsx", "src/**/*.css", "plugins/**",
+  "package.json", "package-lock.json", "tsconfig.json",
+  ".github/**", ".gitignore", "static/.nojekyll",
+  "old-data/**/*.xsl", "old-data/**/*.css", "old-data/**/.htaccess",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2017-2026 RoboCup Soccer Simulation 2D community contributors"
+SPDX-License-Identifier = "MIT"
+
+# Content, images, PDFs and other media
+[[annotations]]
+path = [
+  "docs/**", "blog/**", "src/pages/*.md", "static/img/**", "static/pdfs/**",
+  "old-data/**/*.md", "old-data/**/*.xml", "old-data/**/*.png",
+  "README.md", "CONTRIBUTING.md",
+]
+SPDX-FileCopyrightText = "2017-2026 RoboCup Soccer Simulation 2D community contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# RoboCup logos and flyer
+[[annotations]]
+path = ["static/img/blog/rc2025-logo.png", "static/img/blog/RoboCup2025.png", "static/img/blog/RoboCup2026-flyer.jpeg"]
+SPDX-FileCopyrightText = "RoboCup Federation (robocup.org)"
+SPDX-License-Identifier = "LicenseRef-NotLicensed"
+
+# Flag images of the RoboCup 2017 results pages; source unknown
+[[annotations]]
+path = "old-data/robocup2017/countries/*.png"
+SPDX-FileCopyrightText = "Unknown owner (flag images of the archived results pages)"
+SPDX-License-Identifier = "LicenseRef-NotLicensed"
