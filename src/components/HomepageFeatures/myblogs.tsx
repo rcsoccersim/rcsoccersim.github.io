@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { usePluginData } from "@docusaurus/useGlobalData";
 import Link from "@docusaurus/Link";
 import React from "react";

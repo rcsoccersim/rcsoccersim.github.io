@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 /**

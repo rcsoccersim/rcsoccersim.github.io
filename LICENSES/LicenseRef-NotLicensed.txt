@@ -1,0 +1,3 @@
+Third-party file, published here as its owner made it available. The source
+states no license; copyright remains with its owner, named in REUSE.toml. It
+is not covered by the licenses of this repository.

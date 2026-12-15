@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import clsx from "clsx";
 import Heading from "@theme/Heading";
 import styles from "./styles.module.css";

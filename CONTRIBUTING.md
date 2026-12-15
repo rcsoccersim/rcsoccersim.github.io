@@ -84,5 +84,6 @@ The sidebars are generated from the folders, so new pages appear without editing
 
 1. Fork the repository and create a branch from `master`.
 2. Keep each pull request to one topic, such as one news post or one year's papers.
-3. Run `npm run build` and make sure it passes. It is the only check CI runs.
-4. Open the pull request against `master`. Once it is merged, the site is published automatically.
+3. Contributions are under the repository's licences (see `LICENSE`). A new code file starts with the one-line MIT SPDX licence comment that the existing code files have; any other new file must be matched by a path in `REUSE.toml`.
+4. Run `npm run build` and make sure it passes. It is the only check CI runs.
+5. Open the pull request against `master`. Once it is merged, the site is published automatically.

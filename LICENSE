@@ -1,0 +1,28 @@
+The code of the RoboCup Soccer Simulation 2D website (configuration,
+components, styles, plugins and workflows) is provided under:
+
+	SPDX-License-Identifier: MIT
+
+according with:
+
+	LICENSES/MIT.txt
+
+Its content (pages, news, competition results and papers), images, PDFs
+and other media are provided under:
+
+	SPDX-License-Identifier: CC-BY-SA-4.0
+
+according with:
+
+	LICENSES/CC-BY-SA-4.0.txt
+
+except for the third-party files listed in REUSE.toml under:
+
+	SPDX-License-Identifier: LicenseRef-NotLicensed
+
+which remain with their owners, as LICENSES/LicenseRef-NotLicensed.txt
+explains.
+
+Code files state their license in an SPDX header; REUSE.toml
+(https://reuse.software) gives the copyright of every file and the license
+of the files that cannot carry a header.
