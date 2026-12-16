@@ -7,7 +7,7 @@ version = 1
 path = [
   "*.ts", "*.js", "src/**/*.tsx", "src/**/*.css", "plugins/**",
   "package.json", "package-lock.json", "tsconfig.json",
-  ".github/**", ".gitignore", "static/.nojekyll",
+  ".github/**", ".gitignore",
   "old-data/**/*.xsl", "old-data/**/*.css", "old-data/**/.htaccess",
 ]
 precedence = "aggregate"
