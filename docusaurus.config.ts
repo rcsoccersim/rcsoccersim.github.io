@@ -10,23 +10,15 @@ const config: Config = {
   tagline: '',
   favicon: 'img/logo.png',
 
-  // Set the production url of your site here
   url: 'https://rcsoccersim.github.io/',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'robocup', // Usually your GitHub org/user name.
-  projectName: 'soccer simulation 2d', // Usually your repo name.
+  organizationName: 'rcsoccersim',
+  projectName: 'rcsoccersim.github.io',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -38,8 +30,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           editUrl:
             'https://github.com/rcsoccersim/rcsoccersim.github.io/tree/master/',
           remarkPlugins: [remarkMath],
@@ -53,8 +43,6 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           editUrl:
             'https://github.com/rcsoccersim/rcsoccersim.github.io/tree/master/',
           // Useful options to enforce blogging best practices
@@ -182,17 +170,7 @@ const config: Config = {
 
       indexName: 'rcsoccersimio',
 
-      // Optional: see doc section below
       contextualSearch: true,
-
-      // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
-      externalUrlRegex: 'external\\.com|domain\\.com',
-
-      // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-      replaceSearchResultPathname: {
-        from: '/docs/', // or as RegExp: /\/docs\//
-        to: '/docs/',
-      },
 
       // Optional: Algolia search parameters
       searchParameters: {},
@@ -202,8 +180,6 @@ const config: Config = {
 
       // Optional: whether the insights feature is enabled or not on Docsearch (`false` by default)
       insights: false,
-
-      //... other Algolia params
     },
   } satisfies Preset.ThemeConfig,
   markdown: {
