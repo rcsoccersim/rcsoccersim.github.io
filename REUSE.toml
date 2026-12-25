@@ -26,7 +26,7 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # RoboCup logos and flyer
 [[annotations]]
-path = ["static/img/blog/rc2025-logo.png", "static/img/blog/RoboCup2025.png", "static/img/blog/RoboCup2026-flyer.jpeg"]
+path = ["static/img/blog/rc2025-logo.png", "static/img/blog/RoboCup2025.png", "static/img/blog/RoboCup2026-flyer.jpeg", "static/img/blog/RoboCup2027-logo.png"]
 SPDX-FileCopyrightText = "RoboCup Federation (robocup.org)"
 SPDX-License-Identifier = "LicenseRef-NotLicensed"
 
