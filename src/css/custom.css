@@ -19,6 +19,19 @@
   --ifm-color-primary-lightest: #3c6ead;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Site palette: the blue of the league and the yellow team of the simulator */
+  --site-navy: #2e5585;
+  --site-navy-dark: #14294a;
+  --site-yellow: #ffd700;
+  --site-yellow-light: #ffe45c;
+
+  /* Shared spacing and shape */
+  --site-space-sm: 1rem;
+  --site-space-md: 2rem;
+  --site-space-lg: 3rem;
+  --site-space-xl: 5rem;
+  --site-radius: 12px;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -36,66 +49,6 @@
 /*equations font size*/
 .katex {
   font-size: 1.2em; 
-}
-
-.homeMainSection {
-  display: flex;
-  flex-direction: row;
-}
-
-@media (max-width: 768px) {
-  .homeMainSection {
-    flex-direction: column;
-  }
-}
-
-.newsContainer {
-  margin: 10;
-  padding: 1rem 0.5rem;
-}
-
-.rowNews{
-  color: white;
-}
-
-.newsHeader {
-  color: #335d92;
-  padding-left: 40px; /* Create space for the custom bullet */
-}
-
-.newsLink {
-  color: black;
-}
-
-[data-theme='dark'] .newsLink {
-  color: white;
-}
-
-
-.listItem {
-  color: black;
-  list-style-type: none; /* Remove the default bullet */
-  position: relative;
-  padding-left: 20px; /* Create space for the custom bullet */
-  white-space: nowrap; /* Prevent text from wrapping to the next line */
-  overflow: hidden; /* Hide overflowing text */
-  text-overflow: ellipsis; /* Add ellipsis for overflowed text */
-  max-width: 250px; /* Set a max width for the list item */
-}
-
-[data-theme='dark'] .listItem {
-  color: white;
-}
-
-.listItem::before {
-  content: "-"; /* Unicode for '>' */
-  color: black;
-  position: absolute;
-  left: 0;
-}
-
-[data-theme='dark'] .listItem::before {
-  color: white;
 }
 
 /* Custom blog title */

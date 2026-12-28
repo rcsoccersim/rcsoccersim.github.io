@@ -1,65 +1,45 @@
 // SPDX-License-Identifier: MIT
-import { usePluginData } from "@docusaurus/useGlobalData";
+import Heading from "@theme/Heading";
 import Link from "@docusaurus/Link";
+import { usePluginData } from "@docusaurus/useGlobalData";
 import React from "react";
-import useGlobalData from "@docusaurus/useGlobalData";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import { HERO_LINKS } from "../heroLinks";
+import formatDate from "./formatDate";
+import styles from "./styles.module.css";
+
+const MAX_NEWS = 10;
 
 type NewsItem = {
   title: string;
-  link: string;
-  year: number;
+  permalink: string;
   date: string;
-  fileLink: string;
 };
 
-function getYear(link: string): number {
-  const parts = link.split("/");
-  if (parts.length >= 3) {
-    return parseInt(parts[2]);
-  }
-  return 0;
-}
-
-function getNewsItems(): NewsItem[] {
-  const globalData = useGlobalData();
-  const posts = globalData["blog-list-plugin"].default.posts;
-  console.log(posts);
-  let newsList: NewsItem[] = posts.map((post: any) => {
-    return {
-      title: post.title,
-      fileLink: post.fileLink,
-      link: post.permalink,
-      year: getYear(post.fileLink),
-      date: post.date,
-    };
-  });
-
-  // newsList.sort((a, b) => b.year - a.year);
-  newsList.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
-  console.log("newsList");
-  console.log(newsList);
-
-  return newsList.slice(0, 10);
-}
-
+/** The latest posts, newest first; the plugin already sorts them. */
 function News() {
-  let newsList = getNewsItems();
+  const { posts } = usePluginData("blog-list-plugin") as { posts: NewsItem[] };
+  const news = posts
+    .filter((post) => !HERO_LINKS.includes(post.permalink))
+    .slice(0, MAX_NEWS);
+
   return (
-    <section style={{ width: "100%" }}>
-      <h1 className="newsHeader">Recent News</h1>
-      <ul>
-        {newsList.map((item, idx) => (
-          <li key={idx} className="listItem">
-            <a className="newsLink" href={item.link}>
-              {item.title}
-            </a>
+    <aside className={styles.news}>
+      <Heading as="h2" className={styles.newsHeader}>
+        Recent News
+      </Heading>
+      <ul className={styles.newsList}>
+        {news.map((post) => (
+          <li key={post.permalink} className={styles.newsItem}>
+            <Link to={post.permalink} className={styles.newsLink}>
+              {post.title}
+            </Link>
+            <time className={styles.newsDate} dateTime={post.date}>
+              {formatDate(post.date)}
+            </time>
           </li>
         ))}
       </ul>
-    </section>
+    </aside>
   );
 }
 

@@ -1,60 +1,80 @@
 // SPDX-License-Identifier: MIT
 import clsx from "clsx";
 import Heading from "@theme/Heading";
-import styles from "./styles.module.css";
+import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
+import { usePluginData } from "@docusaurus/useGlobalData";
 import React from "react";
-import useGlobalData from "@docusaurus/useGlobalData";
+import { HERO_LINKS } from "../heroLinks";
+import formatDate from "./formatDate";
+import styles from "./styles.module.css";
 
-type FeatureItem = {
-  title: string;
-  image: string;
-  description: JSX.Element;
-  link?: string;
+/** The large card plus one full row of small ones; older posts stay in /blog. */
+const MAX_CARDS = 5;
+
+type HomePost = {
+  addToHomepage: boolean;
+  homePageTitle: string;
+  homePageImage: string;
+  homePageImageFit: "cover" | "contain";
+  description: string;
+  permalink: string;
+  date: string;
 };
 
-const FeatureList: FeatureItem[] = [];
-
-function getHomeBlogs(): FeatureItem[] {
-  const globalData = useGlobalData();
-  const posts = globalData["blog-list-plugin"].default.posts;
-  console.log(posts);
-  let homePagePost: FeatureItem[] = posts
-    .filter((post: any) => post.addToHomepage === true)
-    .map((post: any) => {
-      return {
-        title: post.homePageTitle,
-        image: post.homePageImage,
-        description: post.description,
-        link: post.permalink,
-      };
-    });
-
-  console.log(homePagePost);
-
-  return homePagePost;
-}
-
-function Feature({ title, image, description, link }: FeatureItem) {
+function Card({ post, featured }: { post: HomePost; featured: boolean }) {
   return (
-    <div className={clsx("col col--4")}>
-      <div className="text--center">
-        <img src={image} alt={title} className={styles.featureSvg} />
+    <article className={clsx(styles.card, featured && styles.cardFeatured)}>
+      <img
+        src={useBaseUrl(post.homePageImage)}
+        alt=""
+        className={clsx(
+          styles.cardImage,
+          post.homePageImageFit === "contain" && styles.cardImageContain,
+        )}
+      />
+      <div className={styles.cardBody}>
+        <time className={styles.cardDate} dateTime={post.date}>
+          {formatDate(post.date)}
+        </time>
+        <Heading as="h3" className={styles.cardTitle}>
+          <Link to={post.permalink} className={styles.cardLink}>
+            {post.homePageTitle}
+          </Link>
+        </Heading>
+        <p className={styles.cardText}>{post.description}</p>
+        {featured && (
+          <span className={styles.cardMore} aria-hidden="true">
+            Read more
+          </span>
+        )}
       </div>
-      <div className="text--center padding-horiz--md">
-        <a href={link}>
-          <Heading as="h3">{title}</Heading>
-        </a>
-        <p>{description}</p>
-      </div>
-    </div>
+    </article>
   );
 }
 
+/** The homepage cards, newest first; the newest one is shown larger. */
 function FeatureBlogs() {
-  var homePagePost = getHomeBlogs();
-  // merge homePagePost with FeatureList
-  var allFeatures = FeatureList.concat(homePagePost);
+  const { posts } = usePluginData("blog-list-plugin") as { posts: HomePost[] };
+  const cards = posts
+    .filter(
+      (post) => post.addToHomepage && !HERO_LINKS.includes(post.permalink),
+    )
+    .slice(0, MAX_CARDS);
 
-  return allFeatures.map((props, idx) => <Feature key={idx} {...props} />);
+  return (
+    <>
+      <div className={styles.cards}>
+        {cards.map((post, idx) => (
+          <Card key={post.permalink} post={post} featured={idx === 0} />
+        ))}
+      </div>
+      <div className={styles.allNews}>
+        <Link className="button button--outline button--primary" to="/blog">
+          See all news
+        </Link>
+      </div>
+    </>
+  );
 }
 export default FeatureBlogs;
