@@ -8,7 +8,7 @@ To report a problem or suggest a change, open an [issue](https://github.com/rcso
 
 ## Setting up
 
-You need Node.js 18 or newer. Install the dependencies once:
+You need Node.js 22 or newer. Install the dependencies once:
 
 ```
 npm ci

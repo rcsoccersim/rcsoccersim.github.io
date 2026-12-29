@@ -63,7 +63,7 @@ src/, static/ ───────────────────┘
 
 ## Building
 
-You need Node.js 18 or newer.
+You need Node.js 22 or newer.
 
 ```bash
 npm ci              # install the dependencies
