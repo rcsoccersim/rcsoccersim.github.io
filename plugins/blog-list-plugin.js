@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const globby = require("globby");
 const matter = require("gray-matter");
-const imageSize = require("image-size");
+const { imageSize } = require("image-size");
 
 function getDescription(data, content) {
   try {
@@ -49,7 +49,9 @@ function getHomeImageFit(image) {
     return "cover";
   }
   try {
-    const { width, height } = imageSize(path.join("./static/", image));
+    const { width, height } = imageSize(
+      fs.readFileSync(path.join("./static/", image)),
+    );
     const ratio = width / height;
     return ratio < 1.3 || ratio > 2 ? "contain" : "cover";
   } catch (e) {
