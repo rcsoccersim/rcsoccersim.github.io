@@ -5,27 +5,105 @@
  */
 
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+  overflow: hidden; /* crops the players at the edges of the page */
+  padding: var(--site-space-xl) 0;
+  background: linear-gradient(120deg, var(--site-navy-dark), var(--site-navy));
+  color: white;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+/* Two classes, to win over the wider .container that Infima sets from 1440px */
+.heroBanner .heroContent {
+  position: relative;
+  max-width: min(1140px, 100% - 240px); /* leaves room for the players */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--site-space-lg);
+}
+
+.player {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+}
+
+.playerLeft {
+  top: -1rem;
+  right: calc(100% + 1rem);
+}
+
+.playerRight {
+  bottom: -1rem;
+  left: calc(100% + 1rem);
+}
+
+.heroTitle {
+  margin-bottom: var(--site-space-sm);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.heroText {
+  max-width: 34rem;
+  margin-bottom: var(--site-space-md);
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .buttons {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--site-space-sm);
+  --ifm-button-border-width: 2px;
 }
 
-.heroBanner {
-  background-image: url('/img/header.png'); /* Relative to the `static` folder */
-  background-size: cover; /* Ensures the image covers the entire area */
-  background-position: center; /* Centers the image */
+.buttonPrimary,
+.buttonPrimary:hover {
+  --ifm-button-border-color: transparent; /* same height as the outlined button */
+  background-color: var(--site-yellow);
+  color: #14202e;
+}
+
+.buttonPrimary:hover {
+  background-color: var(--site-yellow-light);
+}
+
+.buttonSecondary,
+.buttonSecondary:hover {
+  --ifm-button-border-color: rgba(255, 255, 255, 0.6);
   color: white;
+}
+
+.buttonSecondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.buttonPrimary:focus-visible,
+.buttonSecondary:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--site-radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: var(--site-space-lg) 0;
+  }
+
+  .heroBanner .heroContent {
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .player {
+    display: none;
+  }
 }

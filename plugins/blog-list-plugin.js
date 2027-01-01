@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const globby = require("globby");
 const matter = require("gray-matter");
+const { imageSize } = require("image-size");
 
 function getDescription(data, content) {
   try {
@@ -13,6 +14,7 @@ function getDescription(data, content) {
     var desc = content.split("---")[2];
     desc = desc.split("<!-- truncate -->")[0];
     desc = desc.replace(/<[^>]*>?/gm, "");
+    desc = desc.replace(/\*\*/g, ""); // the cards show plain text, not Markdown bold
     desc = desc.replace(/\n/g, " ");
     desc = desc.replace(/\s+/g, " ").trim();
     desc = desc.substring(0, 160);
@@ -38,6 +40,23 @@ function getHomeImage(data) {
     }
   }
   return image;
+}
+
+// "cover" crops the image to fill its card; "contain" shows it whole, for
+// images whose shape is too far from the card's (square flyers, wide logos)
+function getHomeImageFit(image) {
+  if (!image || image.startsWith("http")) {
+    return "cover";
+  }
+  try {
+    const { width, height } = imageSize(
+      fs.readFileSync(path.join("./static/", image)),
+    );
+    const ratio = width / height;
+    return ratio < 1.3 || ratio > 2 ? "contain" : "cover";
+  } catch (e) {
+    return "cover";
+  }
 }
 
 function getHomePageTitle(data) {
@@ -95,6 +114,7 @@ module.exports = function () {
           }`, // Add slug
           addToHomepage: addToHomepage,
           homePageImage: homePageImage,
+          homePageImageFit: getHomeImageFit(homePageImage),
           homePageTitle: homePageTitle,
         };
       });
