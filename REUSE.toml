@@ -5,7 +5,7 @@ version = 1
 # Code, configuration and build files
 [[annotations]]
 path = [
-  "*.ts", "*.js", "src/**/*.tsx", "src/**/*.css", "plugins/**",
+  "*.ts", "*.js", "src/**/*.ts", "src/**/*.tsx", "src/**/*.css", "plugins/**",
   "package.json", "package-lock.json", "tsconfig.json",
   ".github/**", ".gitignore",
   "old-data/**/*.xsl", "old-data/**/*.css", "old-data/**/.htaccess",
