@@ -79,7 +79,7 @@ The build fails if any internal link is broken, so run it after moving or renami
 ## Deployment
 
 - **GitHub Pages:** `.github/workflows/main.yml` builds the site and publishes it on every push to `master`. There is nothing to deploy by hand.
-- **Pull requests:** `.github/workflows/test-deploy.yml` builds every pull request to `master` or `develop` without publishing it, so the pull request shows whether the change builds.
+- **Pull requests:** `.github/workflows/test-deploy.yml` builds every pull request to `master` without publishing it, so the pull request shows whether the change builds.
 
 ---
 
